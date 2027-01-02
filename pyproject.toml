@@ -20,6 +20,12 @@ dependencies = [
 [project.scripts]
 arnlp = "arnlp:main"
 
+[project.optional-dependencies]
+train = [
+    "accelerate>=1.16.0",
+    "transformers>=5.27.1",
+]
+
 [build-system]
 requires = ["uv_build>=0.13.16,<0.14.0"]
 build-backend = "uv_build"
@@ -44,3 +50,6 @@ ignore = ["RUF001", "RUF002", "RUF003"]  # Arabic NLP project: Arabic letters ar
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+
+[tool.coverage.run]
+omit = ["src/arnlp/finetune.py"]  # GPU-only, runs on Colab; not part of CI
